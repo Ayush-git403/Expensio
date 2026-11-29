@@ -375,7 +375,7 @@ export default function MonthView({ month, year, onBack }) {
             </div>
 
             <button
-              onClick={handleSave}
+             onClick={() => handleSave()}
               style={{
                 marginTop: 18,
                 padding: isMobile ? "12px 20px" : "11px 28px",
