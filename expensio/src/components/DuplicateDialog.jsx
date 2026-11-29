@@ -33,11 +33,7 @@ export default function DuplicateDialog({
 
   // Prevent background scroll
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = isOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [isOpen]);
 
@@ -46,27 +42,38 @@ export default function DuplicateDialog({
   return (
     <AnimatePresence>
       {isOpen && (
-        <>
+        // Full-screen wrapper: centers the dialog with flexbox (no CSS transform)
+        <motion.div
+          key="dup-root"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 200,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 16,
+            boxSizing: 'border-box',
+          }}
+        >
           {/* Backdrop */}
-          <motion.div
-            key="dup-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+          <div
             onClick={onClose}
             style={{
-              position: 'fixed', inset: 0,
+              position: 'absolute',
+              inset: 0,
               background: dark ? 'rgba(0,0,0,0.75)' : 'rgba(0,0,0,0.4)',
               backdropFilter: 'blur(4px)',
               WebkitBackdropFilter: 'blur(4px)',
-              zIndex: 200,
             }}
           />
 
           {/* Dialog */}
           <motion.div
-            key="dup-dialog"
             initial={{ opacity: 0, scale: 0.92, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
@@ -75,11 +82,11 @@ export default function DuplicateDialog({
               damping: 30, mass: 0.8
             }}
             style={{
-              position: 'fixed',
-              top: '50%', left: '50%',
-              transform: 'translate(-50%, -50%)',
-              zIndex: 201,
-              width: '90%', maxWidth: 420,
+              position: 'relative',
+              width: '100%',
+              maxWidth: 420,
+              maxHeight: '90vh',
+              overflowY: 'auto',
               background: theme.cardBg,
               border: `1px solid ${theme.cardBorder}`,
               borderRadius: 20,
@@ -137,7 +144,6 @@ export default function DuplicateDialog({
                 gap: 12
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-                  {/* Category icon */}
                   <div style={{
                     width: 38, height: 38, borderRadius: 10,
                     background: catColor + '22',
@@ -146,7 +152,7 @@ export default function DuplicateDialog({
                     color: catColor, fontWeight: 700,
                     fontSize: 16, flexShrink: 0
                   }}>
-                    {duplicate.category[0]}
+                    {duplicate.category?.[0]}
                   </div>
                   <div style={{ minWidth: 0 }}>
                     <div style={{
@@ -232,7 +238,7 @@ export default function DuplicateDialog({
               </button>
             </div>
           </motion.div>
-        </>
+        </motion.div>
       )}
     </AnimatePresence>
   );
