@@ -9,6 +9,8 @@ import Home from './pages/Home';
 import MonthPage from './pages/MonthPage';
 import CategoriesPage from './pages/CategoriesPage';
 import CategoryDetailPage from './pages/CategoryDetailPage';
+import FavsPage from './pages/FavsPage';
+import FavDetailPage from './pages/FavDetailPage';
 
 export default function App() {
   return (
@@ -30,6 +32,12 @@ export default function App() {
             } />
             <Route path="/categories/:year/:category" element={
               <ProtectedRoute><CategoryDetailPage /></ProtectedRoute>
+            } />
+            <Route path="/favs/:year" element={
+              <ProtectedRoute><FavsPage /></ProtectedRoute>
+            } />
+            <Route path="/favs/:year/:item" element={
+              <ProtectedRoute><FavDetailPage /></ProtectedRoute>
             } />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

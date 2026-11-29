@@ -101,6 +101,33 @@ export default function Home() {
     marginBottom: 16
   };
 
+  // Shared style for the header pill buttons (Categories / Favs)
+  const pillBtn = {
+    background: theme.cardBg,
+    border: `1px solid ${theme.cardBorder}`,
+    color: theme.textPrimary,
+    padding: isMobile ? '7px 14px' : '8px 18px',
+    borderRadius: 8,
+    fontSize: 13,
+    cursor: 'pointer',
+    fontWeight: 500,
+    fontFamily: 'DM Sans, sans-serif',
+    display: 'flex',
+    alignItems: 'center',
+    gap: 7,
+    transition: 'all 0.2s',
+    whiteSpace: 'nowrap'
+  };
+
+  const pillHoverIn = ev => {
+    ev.currentTarget.style.borderColor = theme.accent;
+    ev.currentTarget.style.background = dark ? '#1a1a1a' : '#f5f5f5';
+  };
+  const pillHoverOut = ev => {
+    ev.currentTarget.style.borderColor = theme.cardBorder;
+    ev.currentTarget.style.background = theme.cardBg;
+  };
+
   return (
     <div style={{ minHeight: '100vh', background: theme.bg, transition: 'background 0.3s' }}>
       <div style={{ maxWidth: 1100, margin: '0 auto', padding }}>
@@ -139,7 +166,7 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Right side — Categories button + Year selector */}
+          {/* Right side — buttons + year selector */}
           <div style={{
             display: 'flex',
             alignItems: 'center',
@@ -147,31 +174,24 @@ export default function Home() {
             flexWrap: isMobile ? 'wrap' : 'nowrap'
           }}>
 
-            {/* Explore Categories button */}
+            {/* Explore Categories */}
             <button
               onClick={() => navigate(`/categories/${year}`)}
-              style={{
-                background: theme.cardBg,
-                border: `1px solid ${theme.cardBorder}`,
-                color: theme.textPrimary,
-                padding: isMobile ? '7px 14px' : '8px 18px',
-                borderRadius: 8, fontSize: 13,
-                cursor: 'pointer', fontWeight: 500,
-                fontFamily: 'DM Sans, sans-serif',
-                display: 'flex', alignItems: 'center', gap: 7,
-                transition: 'all 0.2s',
-                whiteSpace: 'nowrap'
-              }}
-              onMouseOver={e => {
-                e.currentTarget.style.borderColor = theme.accent;
-                e.currentTarget.style.background = theme.accent === '#000000'
-                  ? '#f5f5f5' : '#1a1a1a';
-              }}
-              onMouseOut={e => {
-                e.currentTarget.style.borderColor = theme.cardBorder;
-                e.currentTarget.style.background = theme.cardBg;
-              }}>
+              style={pillBtn}
+              onMouseOver={pillHoverIn}
+              onMouseOut={pillHoverOut}
+            >
               🗂️ {isMobile ? 'Categories' : 'Explore Categories'}
+            </button>
+
+            {/* Your Favs */}
+            <button
+              onClick={() => navigate(`/favs/${year}`)}
+              style={pillBtn}
+              onMouseOver={pillHoverIn}
+              onMouseOut={pillHoverOut}
+            >
+              ⭐ {isMobile ? 'Favs' : 'Your Favs'}
             </button>
 
             {/* Year selector */}
@@ -186,8 +206,8 @@ export default function Home() {
                 fontFamily: 'DM Sans, sans-serif',
                 transition: 'all 0.2s'
               }}
-                onMouseOver={e => e.currentTarget.style.borderColor = theme.accent}
-                onMouseOut={e => e.currentTarget.style.borderColor = theme.cardBorder}>
+                onMouseOver={ev => ev.currentTarget.style.borderColor = theme.accent}
+                onMouseOut={ev => ev.currentTarget.style.borderColor = theme.cardBorder}>
                 ‹
               </button>
 
@@ -213,8 +233,8 @@ export default function Home() {
                 fontFamily: 'DM Sans, sans-serif',
                 transition: 'all 0.2s'
               }}
-                onMouseOver={e => e.currentTarget.style.borderColor = theme.accent}
-                onMouseOut={e => e.currentTarget.style.borderColor = theme.cardBorder}>
+                onMouseOver={ev => ev.currentTarget.style.borderColor = theme.accent}
+                onMouseOut={ev => ev.currentTarget.style.borderColor = theme.cardBorder}>
                 ›
               </button>
             </div>
@@ -510,19 +530,19 @@ export default function Home() {
                     transition: 'all 0.2s',
                     opacity: !total && !isCurrent ? 0.45 : 1
                   }}
-                  onMouseOver={e => {
-                    e.currentTarget.style.borderColor = theme.accent;
-                    e.currentTarget.style.transform = 'translateY(-2px)';
-                    e.currentTarget.style.boxShadow = dark
+                  onMouseOver={ev => {
+                    ev.currentTarget.style.borderColor = theme.accent;
+                    ev.currentTarget.style.transform = 'translateY(-2px)';
+                    ev.currentTarget.style.boxShadow = dark
                       ? '0 8px 24px rgba(255,255,255,0.06)'
                       : '0 8px 24px rgba(0,0,0,0.08)';
                   }}
-                  onMouseOut={e => {
-                    e.currentTarget.style.borderColor = isCurrent
+                  onMouseOut={ev => {
+                    ev.currentTarget.style.borderColor = isCurrent
                       ? theme.accent
                       : theme.monthCardBorder;
-                    e.currentTarget.style.transform = 'translateY(0)';
-                    e.currentTarget.style.boxShadow = 'none';
+                    ev.currentTarget.style.transform = 'translateY(0)';
+                    ev.currentTarget.style.boxShadow = 'none';
                   }}
                 >
                   {isCurrent && (
